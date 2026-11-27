@@ -69,17 +69,15 @@
 
 document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('pre').forEach(function (preBlock) {
-    // 防止重复初始化
     if (preBlock.dataset.copyButtonReady === '1') return;
     preBlock.dataset.copyButtonReady = '1';
+
     const wrapper = document.createElement('div');
     wrapper.className = 'code-wrapper';
-
     const parent = preBlock.parentNode;
     parent.insertBefore(wrapper, preBlock);
     wrapper.appendChild(preBlock);
 
-    // 创建复制按钮
     const copyButton = document.createElement('button');
     copyButton.className = 'copy-code-button';
     copyButton.type = 'button';
@@ -89,24 +87,20 @@ document.addEventListener('DOMContentLoaded', function () {
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
         <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-      </svg>
-    `;
-
+      </svg>`;
     wrapper.appendChild(copyButton);
 
     copyButton.addEventListener('click', function () {
       const codeEl = preBlock.querySelector('code');
-      const code = codeEl ? codeEl.innerText : preBlock.innerText;
+      const code = getCodeText(codeEl || preBlock);
 
       navigator.clipboard.writeText(code).then(function () {
         const originalHTML = copyButton.innerHTML;
         copyButton.innerHTML = `
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <polyline points="20 6 9 17 4 12"></polyline>
-          </svg>
-        `;
+          </svg>`;
         copyButton.classList.add('copied');
-
         setTimeout(function () {
           copyButton.innerHTML = originalHTML;
           copyButton.classList.remove('copied');
@@ -115,7 +109,6 @@ document.addEventListener('DOMContentLoaded', function () {
         const originalHTML = copyButton.innerHTML;
         copyButton.textContent = 'Failed!';
         copyButton.classList.add('error');
-
         setTimeout(function () {
           copyButton.innerHTML = originalHTML;
           copyButton.classList.remove('error');
@@ -124,6 +117,26 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 });
+
+function getCodeText(source) {
+  var lineEls = source.querySelectorAll(
+    ':scope > span.line, :scope > div.line, :scope > [data-line], :scope > .code-line'
+  );
+
+  if (lineEls.length > 0) {
+    return Array.prototype.map.call(lineEls, function (el) {
+      var c = el.cloneNode(true);
+      c.querySelectorAll('br').forEach(function (br) { br.replaceWith('\n'); });
+      return c.textContent.replace(/^\n+|\n+$/g, '');
+    }).join('\n');
+  }
+
+  var clone = source.cloneNode(true);
+  clone.querySelectorAll('br').forEach(function (br) { br.replaceWith('\n'); });
+  return clone.textContent
+    .replace(/\r\n?/g, '\n')
+    .replace(/^\n+|\n+$/g, '');
+}
 
 
 document.addEventListener('DOMContentLoaded', function() {
