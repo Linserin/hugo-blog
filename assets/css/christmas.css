@@ -1,0 +1,34 @@
+/* Christmas hat on the site title. */
+#main-header .nav-left > a {
+  position: relative;
+  display: inline-block;
+}
+
+.christmas-hat-anchor {
+  position: relative;
+  display: inline-block;
+  width: 0;
+  height: 1em;
+  vertical-align: text-top;
+}
+
+.christmas-hat-anchor::before {
+  --hat-scale: 0.185;
+  --hat-offset-x: -20px;
+  --hat-offset-y: -5px;
+
+  content: "";
+  position: absolute;
+  top: 0.18em;
+  left: 0;
+  z-index: 1;
+  width: 211px;
+  height: 145px;
+  background: url("/img/hat.png") 0 0 / 211px 145px no-repeat;
+  transform-origin: 0 0;
+  transform: translate(var(--hat-offset-x), var(--hat-offset-y))
+    scale(var(--hat-scale));
+  pointer-events: none;
+  user-select: none;
+}
+
