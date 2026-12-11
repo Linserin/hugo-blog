@@ -5,13 +5,16 @@
     {{- $dateMachine := .Date | time.Format "2006-01-02T15:04:05-07:00" -}}
     {{- $dateHuman := .Date | time.Format ":date_long" -}}
     <time class="dim" datetime="{{- $dateMachine -}}">{{- $dateHuman -}}</time>
+    <br>
     {{- partial "components/tags.html" . -}}
+    <a href="{{ .RelPermalink }}index.md" target="_blank"
+      title="View Markdown"
+      style="margin-left:auto;">
+      <i class="fa-brands fa-markdown"></i>
+    </a>
 
-  </div>
-<a href="{{ .RelPermalink }}index.md" target=_blank class="md-source-link" title="View Markdown"><i class="fa-brands fa-markdown"></i> View Markdown
-</a>
-<hr></hr>
-
+</div>
+<hr>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   // 获取所有标题元素
@@ -118,6 +121,12 @@ document.addEventListener('DOMContentLoaded', function() {
     {{ end }}
   {{ end }}
 <hr></hr>
+
+    <a href="{{ .RelPermalink }}index.md" target="_blank"
+      title="View Markdown">
+      <i class="fa-brands fa-markdown"></i> 查看本文(Markdown)
+    </a>
+
 <link
   rel="stylesheet"
   href="https://cdnjs.cloudflare.com/ajax/libs/photoswipe/5.4.4/photoswipe.min.css"
