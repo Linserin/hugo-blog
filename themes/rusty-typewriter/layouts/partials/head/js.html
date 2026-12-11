@@ -17,3 +17,13 @@
 {{ $p := dict "minify" true "params" (dict "searchLimit" (site.Params.searchLimit | default 20) "basePath" site.Home.RelPermalink) -}}
 {{- $search := resources.Get "js/search/search.js" | js.Build $p | fingerprint -}}
 <script defer src="{{ $search.RelPermalink }}" integrity="{{- $search.Data.Integrity -}}"></script>
+
+<!-- To avoid fxxking eyes, read and set the theme first. -->
+<script>
+  (function () {
+    var saved = localStorage.getItem('color-scheme');
+    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var scheme = saved || (prefersDark ? 'dark' : 'light');
+    document.documentElement.setAttribute('color-scheme', scheme);
+  })();
+</script>
