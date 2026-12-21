@@ -3,7 +3,7 @@ date = '2025-12-31T19:42:39Z'
 draft = false
 title = 'Go Through 2025'
 categories = ["生活记录"]
-tags = [""]
+tags = ["年度总结"]
 
 +++
 
