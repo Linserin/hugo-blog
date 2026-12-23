@@ -30,7 +30,7 @@ tags = ["随想"]
 ## meeeeetup
 其实面基是在去大学之前的事...
 ![meetup](/img/meeetup_compressed.jpg)
-> View this message on Telegram: https://telegram.me/TheTeletype/1838
+> View this message on Telegram: https://telegram.me/c/2228197001/1838
 
 ## Info Sources
 我的信息源基本全面转向了 Hacker News.
