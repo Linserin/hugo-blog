@@ -40,6 +40,13 @@ tags = ["年度总结"]
 [HUAWEI P30 Pro](https://baike.baidu.com/item/HUAWEI%20P30%20Pro/56485511) `-->` [iQOO Z11 Turbo](https://www.vivo.com.cn/vivo/iqooz11turbo)
 
 从 HMOS 3 的 Android 10 升级到 Android 16，顺便治好了我的电量焦虑了 ww
+### 看番    
+- [恋死](/posts/go-to-guangzhou/#%E7%95%AA%E5%89%A7)
+- [超辉夜姬](https://baike.baidu.com/item/%E8%B6%85%E8%BE%89%E5%A4%9C%E5%A7%AC%EF%BC%81/68706349)
+### meetup
+- 与 rkk 的群友们 [面面](/posts/go-to-guangzhou/#meeeeetup)
+- [大糖与米拉哥哥](https://telegram.me/c/2228197001/2137)
+- 与 [agou](https://agou.im) 面面 ([View on Telegram](https://telegram.me/c/2228197001/2267))
 
 ### 乱跑
 周末在宿舍里面太无聊总是呆不住，于是活泼好动的 Linserin 会到处走。
