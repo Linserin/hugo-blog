@@ -78,7 +78,7 @@ Plan:
 ### 东野圭吾
 - 《大雪中的山庄》
 
-（See also: [\/posts\/snow-mountain-village\/](/posts/snow-mountain-village/)\)
+（See also: [\/posts\/snow-mountain-village\/](/posts/snow-mountain-village/)）
 
 ## Others
 搭建的服务：
@@ -87,11 +87,6 @@ Plan:
 <i class="fa-regular fa-file-code"></i>
 {{< /html >}}
 [PasteBin](https://paste.linserin.work)
-
-{{< html >}}
-<i class="fa-brands fa-hacker-news"></i>
-{{< /html >}}
-[Better HN - Hacker News 现代化前端](https://hn.linserin.work)
 
 {{< heatmap >}}
 
